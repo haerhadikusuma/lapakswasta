@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pencatatan Iuran - Modern App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <div class="logo-icon">💰</div>
+          <div>
+            <h1>Pencatatan Iuran</h1>
+            <p class="subtitle">Sistem Manajemen Iuran Anggota</p>
+          </div>
+        </div>
+        <div class="date-badge" id="currentDate"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Dashboard -->
+      <section class="dashboard">
+        <div class="card stat-card stat-blue">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <p class="stat-label">Total Anggota</p>
+            <h2 class="stat-value" id="totalAnggota">0</h2>
+          </div>
+        </div>
+        <div class="card stat-card stat-green">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <p class="stat-label">Sudah Bayar</p>
+            <h2 class="stat-value" id="sudahBayar">0</h2>
+          </div>
+        </div>
+        <div class="card stat-card stat-red">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-info">
+            <p class="stat-label">Belum Bayar</p>
+            <h2 class="stat-value" id="belumBayar">0</h2>
+          </div>
+        </div>
+        <div class="card stat-card stat-purple">
+          <div class="stat-icon">💵</div>
+          <div class="stat-info">
+            <p class="stat-label">Total Terkumpul</p>
+            <h2 class="stat-value" id="totalTerkumpul">Rp 0</h2>
+          </div>
+        </div>
+        <div class="card stat-card stat-orange">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-info">
+            <p class="stat-label">Target Iuran</p>
+            <h2 class="stat-value" id="targetIuran">Rp 0</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Bar Persentase -->
+      <section class="progress-section card">
+        <div class="progress-header">
+          <h3>Progress Pembayaran</h3>
+          <span class="progress-percentage" id="progressPercentage">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Form Tambah/Edit Anggota -->
+      <section class="form-section card">
+        <h2 class="section-title" id="formTitle">➕ Tambah Anggota Baru</h2>
+        <form id="memberForm">
+          <input type="hidden" id="memberId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nama"
+                >Nama Anggota <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama lengkap"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone">Nomor HP <small>(opsional)</small></label>
+              <input type="tel" id="phone" placeholder="08xxxxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label for="nominal"
+                >Nominal Iuran <span class="required">*</span></label
+              >
+              <input
+                type="number"
+                id="nominal"
+                placeholder="Contoh: 50000"
+                min="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="bulan"
+                >Bulan Iuran <span class="required">*</span></label
+              >
+              <input type="month" id="bulan" required />
+            </div>
+            <div class="form-group">
+              <label for="tanggalBayar">Tanggal Pembayaran</label>
+              <input type="date" id="tanggalBayar" />
+            </div>
+            <div class="form-group">
+              <label for="status"
+                >Status Pembayaran <span class="required">*</span></label
+              >
+              <select id="status" required>
+                <option value="">-- Pilih Status --</option>
+                <option value="Sudah Bayar">✅ Sudah Bayar</option>
+                <option value="Belum Bayar">⏳ Belum Bayar</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btnSubmit">
+              💾 Simpan
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="btnReset"
+              style="display: none"
+            >
+              Batal
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filter & Search -->
+      <section class="filter-section card">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label>🔍 Pencarian</label>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari nama anggota..."
+            />
+          </div>
+          <div class="form-group">
+            <label>📅 Filter Bulan</label>
+            <input type="month" id="filterBulan" />
+          </div>
+          <div class="form-group">
+            <label>🏷️ Filter Status</label>
+            <select id="filterStatus">
+              <option value="">Semua Status</option>
+              <option value="Sudah Bayar">✅ Sudah Bayar</option>
+              <option value="Belum Bayar">⏳ Belum Bayar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button
+              class="btn btn-secondary btn-reset-filter"
+              id="btnResetFilter"
+            >
+              🔄 Reset Filter
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabel Daftar Anggota -->
+      <section class="table-section card">
+        <h2 class="section-title">📋 Daftar Anggota</h2>
+        <div class="table-wrapper">
+          <table id="memberTable">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Bulan</th>
+                <th>Nominal</th>
+                <th>Tanggal Bayar</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="memberTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState" style="display: none">
+          <div class="empty-icon">📭</div>
+          <h3>Belum Ada Data</h3>
+          <p>Tambahkan anggota pertama Anda melalui form di atas.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2026 Pencatatan Iuran. Data disimpan secara lokal di browser
+          Anda.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+      <div class="modal">
+        <div class="modal-icon">⚠️</div>
+        <h3 id="modalTitle">Konfirmasi</h3>
+        <p id="modalMessage">Apakah Anda yakin ingin menghapus data ini?</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="btnCancel">Batal</button>
+          <button class="btn btn-danger" id="btnConfirm">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
